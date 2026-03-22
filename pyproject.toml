@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ocrmypdf-paddleocr"
+version = "0.1.0"
+description = "OCRmyPDF plugin using PaddleOCR (PP-OCRv5 detection + PaddleOCR-VL-1.5 recognition)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "ocrmypdf>=17.0.0",
+    "paddleocr>=3.0.0",
+    "paddlepaddle-gpu>=3.2.1",
+    "Pillow",
+    "requests",
+]
+
+[project.optional-dependencies]
+vl = ["paddleocr[doc-parser]"]
+dev = ["pytest", "pytest-cov"]
+
+[project.entry-points."ocrmypdf"]
+paddleocr = "ocrmypdf_paddleocr._plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ocrmypdf_paddleocr"]
